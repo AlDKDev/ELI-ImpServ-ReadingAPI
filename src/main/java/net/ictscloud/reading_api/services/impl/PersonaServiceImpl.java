@@ -39,8 +39,14 @@ public class PersonaServiceImpl implements BaseService<PersonaEntity> {
     }
 
     @Override
+    @Transactional
     public PersonaEntity save(PersonaEntity entity) throws Exception {
-        return null;
+        try {
+            entity = personaRepository.save(entity);
+            return entity;
+        } catch (Exception e) {
+            throw new RuntimeException(e.getMessage());
+        }
     }
 
     @Override
