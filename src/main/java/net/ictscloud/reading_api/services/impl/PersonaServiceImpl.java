@@ -3,6 +3,7 @@ package net.ictscloud.reading_api.services.impl;
 import net.ictscloud.reading_api.entities.PersonaEntity;
 import net.ictscloud.reading_api.repositories.PersonaRepository;
 import net.ictscloud.reading_api.services.contracts.BaseService;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -15,8 +16,14 @@ public class PersonaServiceImpl implements BaseService<PersonaEntity> {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<PersonaEntity> findAll() throws Exception {
-        return List.of();
+        try {
+            List<PersonaEntity> entities = personaRepository.findAll();
+            return entities;
+        } catch (Exception e) {
+            throw new RuntimeException(e.getMessage());
+        }
     }
 
     @Override
