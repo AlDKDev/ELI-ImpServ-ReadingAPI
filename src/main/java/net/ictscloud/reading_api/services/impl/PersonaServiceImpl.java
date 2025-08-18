@@ -50,9 +50,18 @@ public class PersonaServiceImpl implements BaseService<PersonaEntity> {
     }
 
     @Override
+    @Transactional
     public PersonaEntity update(Long id, PersonaEntity entity) throws Exception {
-        return null;
+        try {
+            Optional<PersonaEntity> entityOptional = personaRepository.findById(id);
+            PersonaEntity entityUpdate = entityOptional.get();
+            entityUpdate = personaRepository.save(entity);
+            return entityUpdate;
+        } catch (Exception e) {
+            throw new RuntimeException(e.getMessage());
+        }
     }
+    
 
     @Override
     public boolean delete(Long id) throws Exception {
