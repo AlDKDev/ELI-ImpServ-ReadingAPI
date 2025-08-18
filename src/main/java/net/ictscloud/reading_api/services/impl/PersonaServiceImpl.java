@@ -61,10 +61,20 @@ public class PersonaServiceImpl implements BaseService<PersonaEntity> {
             throw new RuntimeException(e.getMessage());
         }
     }
-    
+
 
     @Override
+    @Transactional
     public boolean delete(Long id) throws Exception {
-        return false;
+        try {
+            if(personaRepository.existsById(id)){
+                personaRepository.deleteById(id);
+                return true;
+            } else {
+                throw new Exception();
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e.getMessage());
+        }
     }
 }
