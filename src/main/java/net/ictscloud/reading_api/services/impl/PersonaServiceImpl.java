@@ -6,6 +6,7 @@ import net.ictscloud.reading_api.services.contracts.BaseService;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 public class PersonaServiceImpl implements BaseService<PersonaEntity> {
 
@@ -27,8 +28,14 @@ public class PersonaServiceImpl implements BaseService<PersonaEntity> {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public PersonaEntity findById(Long id) throws Exception {
-        return null;
+        try {
+            Optional<PersonaEntity> entityOptional = personaRepository.findById(id);
+            return entityOptional.get();
+        } catch (Exception e) {
+            throw new RuntimeException(e.getMessage());
+        }
     }
 
     @Override
