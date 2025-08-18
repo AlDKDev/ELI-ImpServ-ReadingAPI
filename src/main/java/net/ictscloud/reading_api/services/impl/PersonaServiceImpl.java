@@ -1,11 +1,18 @@
 package net.ictscloud.reading_api.services.impl;
 
 import net.ictscloud.reading_api.entities.PersonaEntity;
+import net.ictscloud.reading_api.repositories.PersonaRepository;
 import net.ictscloud.reading_api.services.contracts.BaseService;
 
 import java.util.List;
 
 public class PersonaServiceImpl implements BaseService<PersonaEntity> {
+
+    private final PersonaRepository personaRepository;
+
+    public PersonaServiceImpl(PersonaRepository personaRepository){
+        this.personaRepository = personaRepository;
+    }
 
     @Override
     public List<PersonaEntity> findAll() throws Exception {
