@@ -1,0 +1,22 @@
+# Puerto de comunicación de la aplicación
+server:
+    port: 8090
+
+spring:
+    application:
+        name: API reading group
+# Configuración de la comunicación con la Base de Datos MySQL
+    datasource:
+        url: jdbc:mysql://localhost:3306/db_readingapi
+        username: root
+        password: mysql
+        driver-class-name: com.mysql.cj.jdbc.Driver
+# Configuración del ORM - JPA
+    jpa:
+        hibernate:
+            ddl-auto: create-drop
+
+        properties:
+            hibernate:
+                format_sql: true
+        show-sql: true
