@@ -3,11 +3,13 @@ package net.ictscloud.reading_api.services.impl;
 import net.ictscloud.reading_api.entities.PersonaEntity;
 import net.ictscloud.reading_api.repositories.PersonaRepository;
 import net.ictscloud.reading_api.services.contracts.BaseService;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
 
+@Service
 public class PersonaServiceImpl implements BaseService<PersonaEntity> {
 
     private final PersonaRepository personaRepository;
